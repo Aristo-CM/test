@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — A/B test</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Optional GA4: set ID in app.js (GA4_MEASUREMENT_ID) and uncomment:
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXX');
+    </script>
+    -->
+  </head>
+  <body data-billing="monthly" data-ab-variant="">
+    <main class="page">
+      <header class="page-header">
+        <h1 class="page-title">Pricing</h1>
+        <div
+          class="billing-toggle"
+          role="group"
+          aria-label="Billing period"
+        >
+          <button type="button" id="billing-monthly" aria-pressed="true">
+            Monthly
+          </button>
+          <button type="button" id="billing-yearly" aria-pressed="false">
+            Yearly
+          </button>
+        </div>
+      </header>
+
+      <p class="section-label">Personal plans</p>
+
+      <div class="pricing-grid">
+        <!-- Hobby -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="plan-name">Hobby</h2>
+          </div>
+          <p class="price" data-price-monthly="Free" data-price-yearly="Free">
+            Free
+          </p>
+          <ul class="features">
+            <li>No credit card required</li>
+            <li>Limited AI requests</li>
+            <li>Limited Tab completions</li>
+          </ul>
+          <div class="card-footer">
+            <button
+              type="button"
+              class="cta"
+              data-plan="hobby"
+              data-track-cta="download"
+            >
+              Download
+            </button>
+          </div>
+        </article>
+
+        <!-- Pro -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="plan-name">Pro</h2>
+          </div>
+          <p class="price">
+            <span
+              data-price-monthly="$20/mo"
+              data-price-yearly="$16/mo"
+              >$20/mo</span
+            >
+            <span class="price-sub" data-yearly-note style="display: none"
+              >&nbsp;billed yearly</span
+            >
+          </p>
+          <ul class="features">
+            <li>Everything in Hobby</li>
+            <li>Increased AI limits</li>
+            <li>Access to cutting-edge models</li>
+            <li>MCP, skills, and hooks</li>
+            <li>Cloud AI</li>
+          </ul>
+          <div class="card-footer">
+            <button
+              type="button"
+              class="cta"
+              data-plan="pro"
+              data-track-cta="get_pro"
+            >
+              Get Pro
+            </button>
+          </div>
+        </article>
+
+        <!-- Pro+ (A/B: badge + white button only in variant B via CSS) -->
+        <article class="card card--pro-plus">
+          <div class="card-header">
+            <h2 class="plan-name">Pro+</h2>
+            <span class="recommended-badge">Recommended</span>
+          </div>
+          <p class="price">
+            <span
+              data-price-monthly="$60/mo"
+              data-price-yearly="$48/mo"
+              >$60/mo</span
+            >
+          </p>
+          <ul class="features">
+            <li>Everything in Pro</li>
+            <li>All OpenAI, Claude, Gemini models</li>
+            <li>3× usage limits</li>
+          </ul>
+          <div class="card-footer">
+            <button
+              type="button"
+              class="cta cta--pro-plus"
+              data-plan="pro_plus"
+              data-track-cta="get_pro_plus"
+            >
+              Get Pro+
+            </button>
+          </div>
+        </article>
+
+        <!-- Ultra -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="plan-name">Ultra</h2>
+          </div>
+          <p class="price">
+            <span
+              data-price-monthly="$200/mo"
+              data-price-yearly="$160/mo"
+              >$200/mo</span
+            >
+          </p>
+          <ul class="features">
+            <li>Everything in Pro</li>
+            <li>All OpenAI, Claude, Gemini models</li>
+            <li>20× usage limits</li>
+            <li>Priority access to new features</li>
+          </ul>
+          <div class="card-footer">
+            <button
+              type="button"
+              class="cta"
+              data-plan="ultra"
+              data-track-cta="get_ultra"
+            >
+              Get Ultra
+            </button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+      // Show yearly sub-label when yearly is selected
+      (function () {
+        function syncYearlyNote() {
+          var yearly =
+            document.body.getAttribute("data-billing") === "yearly";
+          document.querySelectorAll("[data-yearly-note]").forEach(function (el) {
+            el.style.display = yearly ? "inline" : "none";
+          });
+        }
+        var obs = new MutationObserver(syncYearlyNote);
+        obs.observe(document.body, {
+          attributes: true,
+          attributeFilter: ["data-billing"],
+        });
+        document.addEventListener("DOMContentLoaded", syncYearlyNote);
+      })();
+    </script>
+  </body>
+</html>
